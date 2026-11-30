@@ -462,7 +462,7 @@ export function PortfolioPageV2() {
                 <span className="syn-muted">{'//'}</span> {content.heroRole}, {copy.place}
               </p>
               <h1 id="nx-hero-title" className="nx-hero__name nx-enter" style={{ '--i': 1 } as CSSProperties}>
-                {FULL_NAME}
+                <span className="nx-hero__name-text">{FULL_NAME}</span>
               </h1>
               <p className="nx-hero__build nx-enter" style={{ '--i': 2 } as CSSProperties}>
                 <span className="syn-purple">const</span> <span className="syn-blue">stack</span>{' '}

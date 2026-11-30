@@ -530,18 +530,28 @@
 
 .nx-hero__name {
   margin-top: 1rem !important;
+  color: var(--nx-heading);
   font-size: clamp(2.7rem, 1.4rem + 4.6vw, 5.4rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-wrap: balance;
+}
+
+/*
+ * O brilho fica num <span> interno: o h1 só faz a animação de entrada.
+ * As duas pontas do gradiente são da cor do título, então a passada
+ * começa e termina sem "pulo". No hover usamos transição (não animação),
+ * assim ao tirar o mouse o brilho volta suave em vez de reiniciar a entrada.
+ */
+.nx-hero__name-text {
   background: linear-gradient(
     100deg,
     var(--nx-heading) 0%,
-    var(--nx-heading) 35%,
-    var(--syn-blue) 50%,
-    var(--syn-purple) 60%,
-    var(--nx-heading) 75%,
+    var(--nx-heading) 38%,
+    var(--syn-blue) 46%,
+    var(--syn-purple) 54%,
+    var(--nx-heading) 62%,
     var(--nx-heading) 100%
   );
   background-size: 300% 100%;
@@ -549,25 +559,17 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation:
-    nx-enter 0.9s var(--nx-ease) both,
-    nx-shine 2.4s ease-in-out 1.2s 1 both;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: nx-shine 2.4s ease-in-out 1.2s 1;
+  transition: background-position 1.4s var(--nx-ease);
 }
 
-.nx-hero__name:hover {
-  animation: nx-shine-again 1.8s ease-in-out;
+.nx-hero__name:hover .nx-hero__name-text {
+  background-position: 0% 0;
 }
 
 @keyframes nx-shine {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0% 0;
-  }
-}
-
-@keyframes nx-shine-again {
   from {
     background-position: 100% 0;
   }
@@ -1782,8 +1784,8 @@
     transform: none;
   }
 
-  .nx-hero__name {
-    background-position: 0% 0;
+  .nx-hero__name-text {
+    background-position: 100% 0;
   }
 }
 
