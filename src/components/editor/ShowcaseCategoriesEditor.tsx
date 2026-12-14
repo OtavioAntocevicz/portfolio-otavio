@@ -13,8 +13,8 @@ export function ShowcaseCategoriesEditor({ lists, onChange }: Props) {
     <div className="editor-field">
       <h3 className="editor-subtitle">Ecossistema em destaque</h3>
       <p className="editor-auth__hint">
-        Categorias exibidas no bloco &quot;Ecossistema em destaque&quot; (Cloud &amp; deploy, DevTools,
-        Cybersecurity, etc.).
+        Categorias exibidas no bloco &quot;Ecossistema em destaque&quot; (IA &amp; automação, UI /
+        Design).
       </p>
       {SHOWCASE_CATEGORY_DEFS.map((def) => {
         const row =

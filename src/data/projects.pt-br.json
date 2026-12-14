@@ -1,5 +1,76 @@
 [
   {
+    "id": "AutomacaoIA",
+    "name": "Automação com IA e agentes",
+    "org": "JCE",
+    "internal": true,
+    "image": "",
+    "imageAlt": "",
+    "github": "",
+    "site": "",
+    "desc": "Skills de agente de IA (Claude) e servidores MCP ligados à VTEX e ao Protheus que automatizam a operação das lojas B2B e B2C",
+    "languages": [
+      "Claude",
+      "MCP",
+      "VTEX REST APIs",
+      "Protheus (TOTVS)",
+      "SQL"
+    ],
+    "inspiration": "Skills de agente de IA ligadas à API da VTEX e ao Protheus que automatizam o cadastro e enriquecimento de produtos nas lojas B2B e B2C (descrição HTML, SEO e categorização), a correção de peso e dimensões, a montagem de campanhas de preço por tabela com desconto progressivo e a distribuição de tarefas de reunião no SprintPro. Junto delas, servidores MCP para consultar o Protheus (SQL) e a VTEX direto do agente."
+  },
+  {
+    "id": "GreenWorks",
+    "name": "E-commerce GreenWorks",
+    "org": "JCE",
+    "internal": false,
+    "image": "",
+    "imageAlt": "",
+    "github": "",
+    "site": "",
+    "desc": "Loja B2C da marca GreenWorks na VTEX, com design system próprio e migração para VTEX FastStore",
+    "languages": [
+      "VTEX FastStore",
+      "VTEX IO",
+      "React",
+      "TypeScript",
+      "UI/Design"
+    ],
+    "inspiration": "Loja B2C da marca GreenWorks na VTEX. Criei o design system da loja e os protótipos das páginas e conduzi a migração para VTEX FastStore, mantendo a loja integrada ao ERP Protheus."
+  },
+  {
+    "id": "CPI",
+    "name": "CPI – Controle de Produtos Inativos",
+    "org": "JCE",
+    "internal": true,
+    "image": "",
+    "imageAlt": "",
+    "github": "",
+    "site": "",
+    "desc": "Ferramenta interna que identifica e controla produtos inativos no catálogo VTEX",
+    "languages": [
+      "VTEX REST APIs",
+      "Cloudflare"
+    ],
+    "inspiration": "Ferramenta interna que identifica e controla os produtos inativos do catálogo VTEX das lojas, para o time saber o que precisa ser reativado, corrigido ou retirado. Foi migrada para a Cloudflare, com acesso restrito por IP e login."
+  },
+  {
+    "id": "JCEInsightB2B",
+    "name": "JCE Insight B2B",
+    "org": "JCE",
+    "internal": true,
+    "image": "",
+    "imageAlt": "",
+    "github": "",
+    "site": "",
+    "desc": "Dashboard interno de análise das lojas B2B: vendas, catálogo e desempenho",
+    "languages": [
+      "VTEX REST APIs",
+      "Protheus (TOTVS)",
+      "SQL"
+    ],
+    "inspiration": "Dashboard interno que reúne dados da VTEX e do Protheus para analisar as lojas B2B (Nordtech, Toyama, Aquabrazil e Rhinomec): vendas, catálogo e desempenho em um só lugar."
+  },
+  {
     "id": "CopySellAI",
     "name": "CopySell AI",
     "image": "/Img-projetos/CopySellAI.png",
@@ -61,35 +132,5 @@
       "TypeScript"
     ],
     "inspiration": "Esse projeto foi inspirado pelo meu desejo de entrar no mundo SaaS e entender como criar, desenvolver, publicar e gerenciar um produto SaaS do início ao fim."
-  },
-  {
-    "id": "ToDoReact",
-    "name": "ToDo React",
-    "image": "/Img-projetos/ToDoReact.png",
-    "imageAlt": "ToDo React screenshot",
-    "github": "https://github.com/OtavioAntocevicz/ToDo_react",
-    "site": "https://to-do-react-mauve-ten.vercel.app",
-    "desc": "App de lista de tarefas - meu primeiro projeto em React",
-    "languages": [
-      "React",
-      "JavaScript",
-      "CSS"
-    ],
-    "inspiration": "Meu primeiro projeto com React. Por meio dele dei os primeiros passos com a biblioteca, aprendendo sobre componentização, gerenciamento de estado e a lógica por trás de criar e remover tarefas."
-  },
-  {
-    "id": "PortifolioOtavio",
-    "name": "Portfolio",
-    "image": "/Img-projetos/Portifolio.png",
-    "imageAlt": "Portifolio screenshot",
-    "github": "https://github.com/OtavioAntocevicz/portfolio-otavio",
-    "site": "https://portifolio-otaviodev.vercel.app/",
-    "desc": "Meu portfólio pessoal feito do zero",
-    "languages": [
-      "React",
-      "TypeScript",
-      "Vite"
-    ],
-    "inspiration": "Criar meu próprio portfólio para apresentar projetos e habilidades de forma profissional, praticando componentização e design responsivo."
   }
 ]

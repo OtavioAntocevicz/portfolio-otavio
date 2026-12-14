@@ -1,5 +1,76 @@
 [
   {
+    "id": "AutomacaoIA",
+    "name": "AI agents & automation",
+    "org": "JCE",
+    "internal": true,
+    "image": "",
+    "imageAlt": "",
+    "github": "",
+    "site": "",
+    "desc": "AI agent skills (Claude) and MCP servers connected to VTEX and Protheus that automate B2B and B2C store operations",
+    "languages": [
+      "Claude",
+      "MCP",
+      "VTEX REST APIs",
+      "Protheus (TOTVS)",
+      "SQL"
+    ],
+    "inspiration": "AI agent skills connected to the VTEX API and Protheus that automate product registration and enrichment in the B2B and B2C stores (HTML descriptions, SEO, and categorization), weight and dimension fixes, price-table campaigns with progressive discounts, and distributing meeting tasks into SprintPro. Alongside them, MCP servers let the agent query Protheus (SQL) and VTEX directly."
+  },
+  {
+    "id": "GreenWorks",
+    "name": "GreenWorks e-commerce",
+    "org": "JCE",
+    "internal": false,
+    "image": "",
+    "imageAlt": "",
+    "github": "",
+    "site": "",
+    "desc": "B2C store for the GreenWorks brand on VTEX, with its own design system and a migration to VTEX FastStore",
+    "languages": [
+      "VTEX FastStore",
+      "VTEX IO",
+      "React",
+      "TypeScript",
+      "UI/Design"
+    ],
+    "inspiration": "B2C store for the GreenWorks brand on VTEX. I created the store's design system and page prototypes and led the migration to VTEX FastStore, keeping the store integrated with the Protheus ERP."
+  },
+  {
+    "id": "CPI",
+    "name": "CPI – Inactive Products Control",
+    "org": "JCE",
+    "internal": true,
+    "image": "",
+    "imageAlt": "",
+    "github": "",
+    "site": "",
+    "desc": "Internal tool that finds and tracks inactive products in the VTEX catalog",
+    "languages": [
+      "VTEX REST APIs",
+      "Cloudflare"
+    ],
+    "inspiration": "Internal tool that finds and tracks inactive products in the stores' VTEX catalog, so the team knows what needs to be reactivated, fixed, or removed. It was migrated to Cloudflare, with IP-restricted access and a login."
+  },
+  {
+    "id": "JCEInsightB2B",
+    "name": "JCE Insight B2B",
+    "org": "JCE",
+    "internal": true,
+    "image": "",
+    "imageAlt": "",
+    "github": "",
+    "site": "",
+    "desc": "Internal dashboard analyzing the B2B stores: sales, catalog, and performance",
+    "languages": [
+      "VTEX REST APIs",
+      "Protheus (TOTVS)",
+      "SQL"
+    ],
+    "inspiration": "Internal dashboard that brings together VTEX and Protheus data to analyze the B2B stores (Nordtech, Toyama, Aquabrazil, and Rhinomec): sales, catalog, and performance in one place."
+  },
+  {
     "id": "CopySellAI",
     "name": "CopySell AI",
     "image": "/Img-projetos/CopySellAI.png",
@@ -61,35 +132,5 @@
       "TypeScript"
     ],
     "inspiration": "This project was inspired by my desire to enter the SaaS world and understand how to create, develop, publish and manage a SaaS product from end to end."
-  },
-  {
-    "id": "ToDoReact",
-    "name": "ToDo React",
-    "image": "/Img-projetos/ToDoReact.png",
-    "imageAlt": "ToDo React screenshot",
-    "github": "https://github.com/OtavioAntocevicz/ToDo_react",
-    "site": "https://to-do-react-mauve-ten.vercel.app",
-    "desc": "Task list app - my very first React project",
-    "languages": [
-      "React",
-      "JavaScript",
-      "CSS"
-    ],
-    "inspiration": "This was my first project built with React. Through it I took my first steps with the library, learning about componentization, state management and the logic behind creating and removing tasks."
-  },
-  {
-    "id": "PortifolioOtavio",
-    "name": "Portfolio",
-    "image": "/Img-projetos/Portifolio.png",
-    "imageAlt": "Portifolio screenshot",
-    "github": "https://github.com/OtavioAntocevicz/portfolio-otavio",
-    "site": "https://portifolio-otaviodev.vercel.app/",
-    "desc": "My personal portfolio built from scratch",
-    "languages": [
-      "React",
-      "TypeScript",
-      "Vite"
-    ],
-    "inspiration": "I wanted to create my own portfolio to present my projects and skills in a professional way, while practicing componentization and responsive design."
   }
 ]

@@ -1929,3 +1929,110 @@
 .nx-hero.is-offscreen .nx-caret--blink {
   animation-play-state: paused;
 }
+
+/* Projetos sem print: bloco de código no lugar da imagem */
+.nx-ph {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1rem, 4%, 2rem) clamp(1rem, 5%, 2.25rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--syn-purple) 14%, transparent), transparent 55%),
+    radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--syn-blue) 12%, transparent), transparent 55%),
+    var(--nx-surface-2);
+  font-family: var(--nx-mono);
+  font-size: clamp(0.72rem, 0.62rem + 0.35vw, 0.9rem);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.nx-ph__line {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nx-ph__line--in {
+  padding-left: 2ch;
+}
+
+.nx-ph .nx-caret {
+  margin-left: 0.3ch;
+}
+
+/* Selo de projeto profissional / interno */
+.nx-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.4rem;
+  width: fit-content;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--syn-cyan) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--syn-cyan) 10%, transparent);
+  color: var(--syn-cyan);
+  font-family: var(--nx-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.nx-badge--internal {
+  border-color: color-mix(in srgb, var(--syn-orange) 45%, transparent);
+  background: color-mix(in srgb, var(--syn-orange) 10%, transparent);
+  color: var(--syn-orange);
+}
+
+.nx-drawer__body > .nx-badge {
+  margin-bottom: 0.75rem;
+}
+
+.nx-drawer__note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.5rem !important;
+  color: var(--nx-muted);
+  font-size: 0.92rem;
+}
+
+/* Formação: idioma */
+.nx-commit__lang {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem !important;
+  color: var(--nx-text);
+  font-size: 0.95rem;
+}
+
+/* Segurança */
+.nx-editor--wide {
+  max-width: 980px;
+}
+
+.nx-md--security ul {
+  gap: 0.9rem;
+}
+
+.nx-md__title {
+  color: var(--nx-heading);
+  font-weight: 650;
+}
+
+/* As linhas sem quebra do placeholder não podem alargar o card */
+.nx .nx-card,
+.nx-card__open,
+.nx-card__media {
+  min-width: 0;
+}
+
+.nx-ph {
+  min-width: 0;
+  max-width: 100%;
+}

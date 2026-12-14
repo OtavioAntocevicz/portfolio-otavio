@@ -85,6 +85,7 @@ export function getFallbackBundle(): PortfolioBundle {
       id: p.id,
       sort_order: i,
       name: p.name,
+      name_en: enP && enP.name !== p.name ? enP.name : null,
       image: p.image,
       image_alt_pt: p.imageAlt,
       image_alt_en: enP?.imageAlt ?? p.imageAlt,
@@ -95,6 +96,8 @@ export function getFallbackBundle(): PortfolioBundle {
       languages: p.languages,
       inspiration_pt: p.inspiration,
       inspiration_en: enP?.inspiration ?? p.inspiration,
+      org: p.org ?? null,
+      internal: p.internal ?? false,
     }
   })
 
@@ -155,7 +158,7 @@ export function bundleToView(bundle: PortfolioBundle, lng: 'pt' | 'en'): Portfol
       .sort((a, b) => a.sort_order - b.sort_order)
       .map((p) => ({
         id: p.id,
-        name: p.name,
+        name: (isEn && p.name_en?.trim()) || p.name,
         image: p.image,
         imageAlt: isEn ? p.image_alt_en : p.image_alt_pt,
         github: p.github,
@@ -163,6 +166,8 @@ export function bundleToView(bundle: PortfolioBundle, lng: 'pt' | 'en'): Portfol
         desc: isEn ? p.desc_en : p.desc_pt,
         languages: p.languages,
         inspiration: isEn ? p.inspiration_en : p.inspiration_pt,
+        org: p.org?.trim() ?? '',
+        internal: Boolean(p.internal),
       })),
   }
 }

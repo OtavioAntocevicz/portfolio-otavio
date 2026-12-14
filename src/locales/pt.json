@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Otávio Morais Antocevicz - Portfólio",
-    "description": "Otávio Morais Antocevicz - Desenvolvedor Front-end. React, Vue, Node e mais."
+    "description": "Otávio Morais Antocevicz - Desenvolvedor Full Stack de E-commerce. React.js, TypeScript, VTEX, Protheus (TOTVS), integrações e automação com IA."
   },
   "a11y": {
     "skipToContent": "Pular para o conteúdo"
@@ -27,7 +27,7 @@
   },
   "hero": {
     "badge": "Disponível para oportunidades",
-    "role": "Desenvolvedor Front-end",
+    "role": "Desenvolvedor Full Stack de E-commerce",
     "ctaProjects": "Ver projetos",
     "ctaContact": "Fale comigo",
     "ctaCv": "Baixar currículo",
@@ -36,63 +36,63 @@
   },
   "about": {
     "title": "Sobre",
-    "text": "Desenvolvedor front-end com 5 anos de experiência em tecnologias modernas como React.js, Vue.js, Node.js, entre outras. Apaixonado por aprender e criar soluções inovadoras, tenho experiência em projetos pessoais e profissionais que demonstram minhas habilidades em desenvolvimento web e automação de processos.",
+    "text": "Desenvolvedor full stack de e-commerce. Programo com React.js há 5 anos e, desde 2024, desenvolvo e mantenho lojas VTEX B2B e B2C integradas ao ERP Protheus (TOTVS) na JCE. Cuido do front-end e do design das lojas e landing pages, das integrações com VTEX, Protheus, Linx, Plugg.to e Pagar.me, e de automações com Python, Power BI e agentes de IA que tiram trabalho manual da operação.",
     "stats": {
       "experiences": "Experiências profissionais",
       "projects": "Projetos em destaque",
       "tech": "Tecnologias na stack",
-      "techHint": "React · TypeScript · Python · automação",
-      "platforms": "Cloud, CLI & segurança",
-      "platformsHint": "Supabase · Railway · MCP · Cursor CLI · OWASP"
+      "techHint": "React · TypeScript · VTEX · Protheus · Python",
+      "platforms": "Cloud, integrações & IA",
+      "platformsHint": "Vercel · Cloudflare · Supabase · MCP · Claude"
     }
   },
   "skills": {
     "title": "Tecnologias e ferramentas",
     "subtitle": "Principal conhecimento",
     "frontend": "Front-end",
-    "frontendList": "HTML, CSS, JavaScript, React.js, Vue.js, TypeScript",
-    "backend": "Back-end",
-    "backendList": "Firebase, Node.js, PHP, MySQL, PostgreSQL, Docker",
-    "automation": "Automação e dados",
-    "automationList": "Python, Power BI, análise de dados, n8n",
-    "other": "Outros",
-    "otherList": "Git/GitHub, Pacote Office, GitFlow, metodologias ágeis, IA, FlutterFlow, WordPress",
+    "frontendList": "HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Vue.js",
+    "backend": "Back-end & dados",
+    "backendList": "Node.js, Python, PHP, PostgreSQL, SQL Server / SQL, MySQL, Firebase, Power BI",
+    "automation": "E-commerce & integrações",
+    "automationList": "VTEX IO, VTEX FastStore, VTEX CMS, VTEX REST APIs, Protheus (TOTVS), Jitterbit, Linx, Plugg.to, Pagar.me",
+    "other": "Cloud & deploy",
+    "otherList": "Vercel, Cloudflare, Supabase, Railway, Docker, Git/GitHub, CI/CD",
     "ecosystem": "Ecossistema em destaque"
   },
   "competencies": {
     "title": "Habilidades e competências",
     "items": [
-      "Desenvolvimento de sites e aplicações web com code, low code e no code",
-      "Automação de processos simples e análise de dados com Python",
-      "Integração de sistemas e APIs",
-      "Metodologias ágeis: Scrum e Kanban para desenvolvimento e gestão de projetos",
-      "Soluções com Firebase, chats com IA, APIs e plataformas como Power Automate",
-      "Soft skills: proatividade, organização, rápida aprendizagem, resolução de problemas e comunicação"
+      "Desenvolvimento e manutenção de lojas VTEX B2B e B2C (VTEX IO, FastStore e CMS)",
+      "Integração de e-commerce com ERP e plataformas: Protheus (TOTVS), Linx, Plugg.to, Pagar.me e APIs REST da VTEX",
+      "Design de lojas e landing pages do e-commerce, do protótipo ao design system",
+      "Automação com agentes de IA (Claude), servidores MCP, Python e n8n",
+      "Dados e BI: consultas SQL no Protheus, dashboards em Power BI e painéis próprios",
+      "Metodologias ágeis (Scrum e Kanban), comunicação e resolução de problemas"
     ]
   },
   "highlights": {
     "title": "Diferenciais",
     "items": [
-      "Experiência com monitoramento automatizado de e-commerces",
-      "Capacidade de integrar e analisar dados para soluções eficazes",
-      "Criação de chatbot com IBM Watson Assistant"
+      "Agentes de IA e servidores MCP integrados à VTEX e ao Protheus, usados na operação das lojas",
+      "Visão de ponta a ponta do e-commerce: design, front-end, integrações com o ERP e dados",
+      "Monitoramento automatizado de vendas e preços da concorrência com Python e Power BI"
     ]
   },
   "experience": {
     "title": "Experiência profissional",
     "jce": {
-      "role": "Assistente de E-commerce",
+      "role": "Assistente de E-commerce (atuação como desenvolvedor full stack)",
       "company": "JCE",
       "period": "07/2024 - Atualmente",
       "items": [
-        "Desenvolvimento de e-commerces (HOUP, Toyama, GreenWorks, Rhinomec, Aquabrazil).",
-        "Criação de sistema de cálculo para geradores.",
-        "Desenvolvimento de sistema de recomendação de troca de produtos com IA.",
-        "Atualização, gerenciamento de dados e correção de integrações (clientes, produtos, pedidos, fotos, preço, descrição) em sistemas como Linx, Plugg.to, Pagar.me, Protheus e VTEX.",
-        "Automação de monitoramento de vendas e preços da concorrência utilizando Power BI e Python.",
-        "Criação de uma loja com VTEX.",
-        "Correção de integração de pedidos no sistema Protheus (TOTVS).",
-        "Painel de análise de integração de pedidos de marketplace para o ERP."
+        "Desenvolvo e mantenho 6 lojas VTEX: HOUP e GreenWorks (B2C); Nordtech, Toyama, Aquabrazil e Rhinomec (B2B).",
+        "Integro as lojas com 5 sistemas (VTEX, Protheus, Linx, Plugg.to e Pagar.me), corrigindo fluxos de clientes, produtos, pedidos, fotos, preços e descrições.",
+        "Criei agentes de IA (Claude) ligados à API da VTEX e ao Protheus que automatizam o cadastro e enriquecimento de produtos, a correção de peso e dimensões e a montagem de campanhas de preço por tabela.",
+        "Desenho as lojas e as landing pages do e-commerce, do protótipo ao design system, incluindo a migração da GreenWorks para VTEX FastStore.",
+        "Corrigi a integração de pedidos no Protheus (TOTVS) e criei um painel de análise da integração de pedidos de marketplace para o ERP.",
+        "Automatizei o monitoramento de vendas e preços da concorrência com Python e Power BI.",
+        "Desenvolvi um sistema de cálculo para geradores.",
+        "Desenvolvi um sistema de recomendação de troca de produtos com IA."
       ]
     },
     "polinova": {
@@ -109,7 +109,8 @@
     "title": "Formação",
     "degree": "Análise e Desenvolvimento de Sistemas",
     "school": "PUCPR",
-    "status": "Em andamento"
+    "status": "Concluído",
+    "languages": "Inglês: intermediário (Intermediário 3 · Wise Up)"
   },
   "projects": {
     "title": "Projetos relevantes",
@@ -140,5 +141,31 @@
   "footer": {
     "built": "Feito com React e Vite",
     "backToTop": "Voltar ao topo"
+  },
+  "security": {
+    "title": "Segurança & boas práticas",
+    "lede": "O que eu aplico de fato nos projetos, sem buzzword.",
+    "items": [
+      {
+        "title": "Autenticação JWT e OAuth 2.0",
+        "text": "Login com tokens JWT e OAuth 2.0 nos SaaS que construí, com permissões por organização validadas no back-end."
+      },
+      {
+        "title": "RLS no Postgres / Supabase",
+        "text": "Row Level Security nas tabelas: cada usuário ou empresa só lê e grava os próprios dados, mesmo que a chamada venha direto do cliente."
+      },
+      {
+        "title": "Segredos em variáveis de ambiente",
+        "text": "Chaves de API (VTEX, Protheus, IA) ficam em variáveis de ambiente do servidor e da plataforma de deploy, nunca no código nem no repositório."
+      },
+      {
+        "title": "Restrição por IP + login em ferramenta interna",
+        "text": "A ferramenta interna CPI roda na Cloudflare com acesso liberado só para os IPs da empresa e login obrigatório."
+      },
+      {
+        "title": "HTTPS em tudo",
+        "text": "Sites, APIs e ferramentas internas servidos só por HTTPS, com certificados gerenciados pela Vercel e pela Cloudflare."
+      }
+    ]
   }
 }

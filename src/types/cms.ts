@@ -55,6 +55,8 @@ export type ProjectRow = {
   id: string
   sort_order: number
   name: string
+  /** Nome em inglês, quando diferente do nome em português. */
+  name_en?: string | null
   image: string
   image_alt_pt: string
   image_alt_en: string
@@ -65,6 +67,10 @@ export type ProjectRow = {
   languages: string[]
   inspiration_pt: string
   inspiration_en: string
+  /** Empresa do projeto profissional (ex.: "JCE"). Vazio = projeto pessoal. */
+  org?: string | null
+  /** Projeto interno: sem site, GitHub ou print públicos. */
+  internal?: boolean | null
   updated_at?: string
 }
 
@@ -88,6 +94,8 @@ export type ProjectView = {
   desc: string
   languages: string[]
   inspiration: string
+  org: string
+  internal: boolean
 }
 
 export type ExperienceView = {

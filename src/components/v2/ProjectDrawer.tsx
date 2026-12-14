@@ -1,9 +1,10 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Github, Lock, X } from 'lucide-react'
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ProjectView } from '../../types/cms.ts'
 import { onProjectImageError } from '../portfolio/projectImage.ts'
 import type { V2Copy } from './copy.ts'
+import { ProjectPlaceholder } from './ProjectPlaceholder.tsx'
 
 type Props = {
   project: ProjectView
@@ -55,8 +56,10 @@ export function ProjectDrawer({ project, index, total, fallbackGithub, copy, onC
     }
   }
 
-  const github = project.github.trim() || fallbackGithub
+  /* Projetos profissionais (JCE) não caem no GitHub do perfil: só mostram o que existir de fato. */
+  const github = project.github.trim() || (project.org ? '' : fallbackGithub)
   const site = project.site.trim()
+  const image = project.image.trim()
 
   return (
     <>
@@ -94,35 +97,54 @@ export function ProjectDrawer({ project, index, total, fallbackGithub, copy, onC
 
         <div className="nx-drawer__scroll">
           <div className="nx-drawer__media">
-            <img
-              key={project.id}
-              src={project.image}
-              alt={project.imageAlt}
-              width={1200}
-              height={750}
-              decoding="async"
-              onError={onProjectImageError}
-            />
+            {image ? (
+              <img
+                key={project.id}
+                src={image}
+                alt={project.imageAlt}
+                width={1200}
+                height={750}
+                decoding="async"
+                onError={onProjectImageError}
+              />
+            ) : (
+              <ProjectPlaceholder key={project.id} project={project} accessLabel={copy.internalAccess} />
+            )}
           </div>
 
           <div className="nx-drawer__body">
+            {project.org ? (
+              <p className={`nx-badge${project.internal ? ' nx-badge--internal' : ''}`}>
+                <Briefcase size={13} aria-hidden />
+                {project.internal ? copy.internalBadge : copy.proBadge} · {project.org}
+              </p>
+            ) : null}
             <h2 id="nx-drawer-title" className="nx-drawer__title">
               {project.name}
             </h2>
             <p className="nx-drawer__desc">{project.desc}</p>
 
-            <div className="nx-drawer__links">
-              {site ? (
-                <a className="nx-btn nx-btn--primary" href={site} target="_blank" rel="noreferrer noopener">
-                  {t('projects.modal.linkSite')}
-                  <ArrowUpRight size={16} aria-hidden />
-                </a>
-              ) : null}
-              <a className="nx-btn" href={github} target="_blank" rel="noreferrer noopener">
-                <Github size={16} aria-hidden />
-                {t('projects.modal.linkGithub')}
-              </a>
-            </div>
+            {site || github ? (
+              <div className="nx-drawer__links">
+                {site ? (
+                  <a className="nx-btn nx-btn--primary" href={site} target="_blank" rel="noreferrer noopener">
+                    {t('projects.modal.linkSite')}
+                    <ArrowUpRight size={16} aria-hidden />
+                  </a>
+                ) : null}
+                {github ? (
+                  <a className="nx-btn" href={github} target="_blank" rel="noreferrer noopener">
+                    <Github size={16} aria-hidden />
+                    {t('projects.modal.linkGithub')}
+                  </a>
+                ) : null}
+              </div>
+            ) : project.internal ? (
+              <p className="nx-drawer__note">
+                <Lock size={15} aria-hidden />
+                {copy.internalNote}
+              </p>
+            ) : null}
 
             <h3 className="nx-label">{t('projects.modal.languages')}</h3>
             <ul className="nx-tags">

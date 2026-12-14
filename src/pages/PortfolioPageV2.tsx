@@ -16,6 +16,7 @@ import {
   MessageCircle,
   Moon,
   Search,
+  ShieldCheck,
   Sun,
   Terminal as TerminalIcon,
   type LucideIcon,
@@ -38,6 +39,7 @@ import { Terminal, type TerminalStep } from '../components/v2/Terminal.tsx'
 import { TypeRotator } from '../components/v2/TypeRotator.tsx'
 import { V2_COPY } from '../components/v2/copy.ts'
 import { fakeCommit, prefersReducedMotion, techColor } from '../components/v2/motion.ts'
+import { ProjectPlaceholder } from '../components/v2/ProjectPlaceholder.tsx'
 import { onProjectImageError } from '../components/portfolio/projectImage.ts'
 import { useTheme } from '../contexts/ThemeContext.tsx'
 import { mergeMarqueeSkills } from '../data/showcaseTech.ts'
@@ -51,7 +53,7 @@ import '../styles/portfolio-v2.css'
 
 const FULL_NAME = 'Otávio Morais Antocevicz'
 
-const SECTIONS = ['inicio', 'projetos', 'experiencia', 'skills', 'contato'] as const
+const SECTIONS = ['inicio', 'projetos', 'experiencia', 'skills', 'seguranca', 'contato'] as const
 type SectionId = (typeof SECTIONS)[number]
 type FileSection = Exclude<SectionId, 'inicio'>
 const NAV_IDS = SECTIONS.filter((s): s is FileSection => s !== 'inicio')
@@ -61,10 +63,16 @@ const SECTION_ICONS: Record<SectionId, LucideIcon> = {
   projetos: FolderGit2,
   experiencia: Briefcase,
   skills: Layers,
+  seguranca: ShieldCheck,
   contato: Mail,
 }
 
 const XP_VISIBLE = 4
+
+/** Valor do filtro de projetos que mostra só os profissionais. */
+const PRO_FILTER = '__professional__'
+
+type SecurityItem = { title: string; text: string }
 
 function splitList(list: string) {
   return list
@@ -244,11 +252,22 @@ export function PortfolioPageV2() {
     [content.skills, t],
   )
 
+  /* stack.json: Front-end, Back-end & dados, E-commerce & integrações, IA & automação, Cloud & deploy, UI/Design. */
+  const stackGroups = useMemo(() => {
+    const groups = skillGroups.map((g) => ({ id: g.key, label: g.label, items: g.items }))
+    const design = content.showcaseCategories.filter((c) => c.id === 'design')
+    const others = content.showcaseCategories.filter((c) => c.id !== 'design')
+    return [...groups.slice(0, 3), ...others, ...groups.slice(3), ...design].filter((g) => g.items.length > 0)
+  }, [skillGroups, content.showcaseCategories])
+
   const allTech = useMemo(
     () =>
       mergeMarqueeSkills(
         Array.from(new Set(skillGroups.flatMap((g) => g.items))),
-        content.showcaseCategories.flatMap((c) => c.items),
+        [
+          ...content.showcaseCategories.filter((c) => c.id !== 'design').flatMap((c) => c.items),
+          ...(content.showcaseCategories.some((c) => c.id === 'design') ? ['UI/Design'] : []),
+        ],
       ),
     [skillGroups, content.showcaseCategories],
   )
@@ -269,9 +288,17 @@ export function PortfolioPageV2() {
       .slice(0, 6)
   }, [projects])
 
-  const visibleProjects = useMemo(
-    () => (filter ? projects.filter((p) => p.languages.includes(filter)) : projects),
-    [projects, filter],
+  const hasProfessional = useMemo(() => projects.some((p) => p.org), [projects])
+
+  const visibleProjects = useMemo(() => {
+    if (!filter) return projects
+    if (filter === PRO_FILTER) return projects.filter((p) => p.org)
+    return projects.filter((p) => p.languages.includes(filter))
+  }, [projects, filter])
+
+  const securityItems = useMemo(
+    () => t('security.items', { returnObjects: true }) as SecurityItem[],
+    [t],
   )
 
   const activeIndex = projects.findIndex((p) => p.id === activeProjectId)
@@ -372,7 +399,7 @@ export function PortfolioPageV2() {
                   onClick={() => setActiveProjectId(p.id)}
                   aria-label={`${copy.openProject}: ${p.name}`}
                 >
-                  {p.name.replace(/\s+/g, '')}/
+                  {p.org ? p.id : p.name.replace(/\s+/g, '')}/
                 </button>
               </li>
             ))}
@@ -527,6 +554,15 @@ export function PortfolioPageV2() {
                 <button type="button" aria-pressed={filter === null} onClick={() => setFilter(null)}>
                   {copy.all}
                 </button>
+                {hasProfessional ? (
+                  <button
+                    type="button"
+                    aria-pressed={filter === PRO_FILTER}
+                    onClick={() => setFilter((f) => (f === PRO_FILTER ? null : PRO_FILTER))}
+                  >
+                    {copy.professional}
+                  </button>
+                ) : null}
                 {techFilters.map(([tech]) => (
                   <button
                     key={tech}
@@ -563,20 +599,30 @@ export function PortfolioPageV2() {
                     <i />
                     <i />
                     <i />
-                    <span>{shortUrl(p.site || p.github || p.name)}</span>
+                    <span>{p.site || p.github ? shortUrl(p.site || p.github) : `${p.org ? `${p.org.toLowerCase()}/` : ''}${p.id}`}</span>
                   </span>
                   <span className="nx-card__media">
-                    <img
-                      src={p.image}
-                      alt={p.imageAlt}
-                      width={1200}
-                      height={750}
-                      loading="lazy"
-                      decoding="async"
-                      onError={onProjectImageError}
-                    />
+                    {p.image.trim() ? (
+                      <img
+                        src={p.image}
+                        alt={p.imageAlt}
+                        width={1200}
+                        height={750}
+                        loading="lazy"
+                        decoding="async"
+                        onError={onProjectImageError}
+                      />
+                    ) : (
+                      <ProjectPlaceholder project={p} accessLabel={copy.internalAccess} />
+                    )}
                   </span>
                   <span className="nx-card__body">
+                    {p.org ? (
+                      <span className={`nx-badge${p.internal ? ' nx-badge--internal' : ''}`}>
+                        <Briefcase size={13} aria-hidden />
+                        {p.internal ? copy.internalBadge : copy.proBadge} · {p.org}
+                      </span>
+                    ) : null}
                     <span className="nx-card__name">{p.name}</span>
                     <span className="nx-card__desc">{p.desc}</span>
                   </span>
@@ -673,7 +719,10 @@ export function PortfolioPageV2() {
                 <span className="syn-cyan">{content.education.school}</span>
               </h3>
               <p className="nx-commit__status">
-                <span className="nx-pulse" aria-hidden /> {content.education.status}
+                <Check size={15} strokeWidth={3} aria-hidden /> {content.education.status}
+              </p>
+              <p className="nx-commit__lang">
+                <Languages size={15} aria-hidden /> {t('education.languages')}
               </p>
             </li>
           </ol>
@@ -692,7 +741,7 @@ export function PortfolioPageV2() {
                 <div className="nx-code__line" aria-hidden>
                   <span className="syn-muted">{'{'}</span>
                 </div>
-                {[...skillGroups.map((g) => ({ id: g.key, label: g.label, items: g.items })), ...content.showcaseCategories].map(
+                {stackGroups.map(
                   (g, gi, arr) => (
                     <div key={g.id} className="nx-code__line nx-code__line--indent" style={{ '--i': gi + 1 } as CSSProperties}>
                       <dt>
@@ -760,6 +809,38 @@ export function PortfolioPageV2() {
                   ))}
                 </ul>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Segurança */}
+        <section id="seguranca" className="nx-section" aria-labelledby="nx-security-title">
+          <SectionHead
+            id="nx-security-title"
+            file={copy.files.seguranca}
+            title={t('security.title')}
+            lede={t('security.lede')}
+          />
+
+          <div className="nx-editor nx-editor--wide" data-reveal onPointerMove={onTilt} onPointerLeave={onTiltEnd}>
+            <div className="nx-editor__tab" aria-hidden>
+              <FileCode2 size={14} /> {copy.files.seguranca}
+            </div>
+            <div className="nx-md nx-md--security">
+              <ul>
+                {securityItems.map((item) => (
+                  <li key={item.title}>
+                    <span className="nx-md__check" aria-hidden>
+                      <ShieldCheck size={12} strokeWidth={3} />
+                    </span>
+                    <span>
+                      <strong className="nx-md__title">{item.title}</strong>
+                      <span className="syn-muted"> — </span>
+                      {item.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
